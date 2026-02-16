@@ -1,0 +1,21 @@
+name: Notificacion ntfy ITLA
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  envio-ntfy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Notificar a ntfy.sh
+        run: |
+          curl -d "Build exitosa en la rama main. ¡Hola ITLA!" \
+               -H "Title: GitHub Action en VS Code" \
+               -H "Priority: 4" \
+               -H "Tags: white_check_mark,cloud" \
+               ntfy.sh/devops-itla
